@@ -26,7 +26,7 @@ CREATE TABLE orders (
 ) STRICT;
 
 CREATE TABLE order_items (
-  order_id   INTEGER NOT NULL REFERENCES orders (id),
+  order_id   INTEGER NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
   product_id INTEGER NOT NULL REFERENCES products (id),
   quantity   INTEGER NOT NULL,
   price      INTEGER NOT NULL,
