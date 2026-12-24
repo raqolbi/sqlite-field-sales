@@ -23,6 +23,22 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 
+## Menjalankannya
+
+```sh
+# kantornya, di http://localhost:8080
+cd server && docker compose up -d && go run .
+
+# aplikasinya, di http://localhost:5173
+cd app && npm install && npm run dev
+
+# aplikasinya di Android (Android Studio dengan SDK 37)
+npx cap add android && npm run build && npx cap sync && npx cap run android
+adb reverse tcp:8080 tcp:8080
+```
+
+Ini untuk latihan. Belum ada login, dan `server` di `app/capacitor.config.json` mengizinkan `http` biasa. Buang itu sebelum Anda memberikan aplikasinya kepada siapa pun.
+
 ## Lisensi
 
 [MIT](LICENSE)

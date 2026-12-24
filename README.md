@@ -23,6 +23,22 @@ The code behind the series *SQLite from Scratch* on [raqolbi.my.id](https://raqo
 
 Each part of the series that changes a file has a tag, `part-NN`.
 
+## Running it
+
+```sh
+# the office, on http://localhost:8080
+cd server && docker compose up -d && go run .
+
+# the app, on http://localhost:5173
+cd app && npm install && npm run dev
+
+# the app on Android (Android Studio with SDK 37)
+npx cap add android && npm run build && npx cap sync && npx cap run android
+adb reverse tcp:8080 tcp:8080
+```
+
+This is for practising. There is no login, and `server` in `app/capacitor.config.json` allows plain `http`. Take that out before you give the app to anyone.
+
 ## License
 
 [MIT](LICENSE)
