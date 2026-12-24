@@ -5,6 +5,7 @@
   let { customer, saved, back } = $props();
 
   let note = $state("");
+  let deliverOn = $state("");
   let lines = $state([]);
   let busy = $state(false);
 
@@ -23,6 +24,7 @@
           customer.id,
           chosen.map(({ id, quantity, price }) => ({ product_id: id, quantity, price })),
           note,
+          deliverOn || null,
         );
       } else {
         await saveVisit(customer.id, note);
@@ -42,6 +44,10 @@
       <input type="number" min="0" max="999" bind:value={line.quantity} />
     </label>
   {/each}
+  <label class="date">
+    Deliver on
+    <input type="date" bind:value={deliverOn} />
+  </label>
   <textarea bind:value={note} placeholder="What did they say?"></textarea>
   <p>Total: <strong>{total.toLocaleString("id-ID")}</strong></p>
   <button disabled={busy}>Save</button>

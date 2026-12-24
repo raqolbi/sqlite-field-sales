@@ -35,6 +35,7 @@ type order struct {
 	ID         string    `json:"id"`
 	CustomerID int       `json:"customer_id"`
 	CreatedAt  time.Time `json:"created_at"`
+	DeliverOn  *string   `json:"deliver_on"` // older apps do not send this
 	Items      []item    `json:"items"`
 }
 
@@ -140,8 +141,8 @@ WHERE r.order_id = o.id AND o.id = $1`
 func (s *server) save(ctx context.Context, o order) (isNew bool, err error) {
 	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		tag, err := tx.Exec(ctx,
-			`INSERT INTO orders (id, customer_id, created_at) VALUES ($1, $2, $3) ON CONFLICT (id) DO NOTHING`,
-			o.ID, o.CustomerID, o.CreatedAt)
+			`INSERT INTO orders (id, customer_id, created_at, deliver_on) VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING`,
+			o.ID, o.CustomerID, o.CreatedAt, o.DeliverOn)
 		if err != nil || tag.RowsAffected() == 0 {
 			return err
 		}

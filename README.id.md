@@ -18,6 +18,8 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 | `app/src/lib/send.js` | membawa antreannya ke kantor | 17 |
 | `server/` | kantornya: Go dan PostgreSQL, tidak pernah menyimpan pesanan dua kali | 17 |
 | `app/src/lib/fetch.js` | mengambil yang diubah kantor sejak terakhir kali | 18 |
+| `app/src/lib/migrations/` | setiap perubahan tabel di HP, berurutan | 19 |
+| `app/test/` | memperbarui HP dari setiap versi lama | 19 |
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 

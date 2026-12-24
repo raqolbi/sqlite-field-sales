@@ -18,6 +18,8 @@ The code behind the series *SQLite from Scratch* on [raqolbi.my.id](https://raqo
 | `app/src/lib/send.js` | brings the queue to the office | 17 |
 | `server/` | the office: Go and PostgreSQL, never saves an order twice | 17 |
 | `app/src/lib/fetch.js` | gets what the office changed since the last time | 18 |
+| `app/src/lib/migrations/` | every change to the tables on the phone, in order | 19 |
+| `app/test/` | updates a phone of every old version | 19 |
 
 Each part of the series that changes a file has a tag, `part-NN`.
 

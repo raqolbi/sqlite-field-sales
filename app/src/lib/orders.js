@@ -5,10 +5,19 @@ export const products = () => query("SELECT id, name, price FROM products WHERE 
 
 // items: [{ product_id, quantity, price }]
 // The order, the message to the office and the visit are saved together, or not at all.
-export async function saveOrder(customerId, items, note) {
-  const order = { id: crypto.randomUUID(), customer_id: customerId, created_at: new Date().toISOString(), items };
+export async function saveOrder(customerId, items, note, deliverOn) {
+  const order = {
+    id: crypto.randomUUID(),
+    customer_id: customerId,
+    created_at: new Date().toISOString(),
+    deliver_on: deliverOn,
+    items,
+  };
   await run([
-    ["INSERT INTO orders (id, customer_id, created_at) VALUES (?, ?, ?)", [order.id, order.customer_id, order.created_at]],
+    [
+      "INSERT INTO orders (id, customer_id, created_at, deliver_on) VALUES (?, ?, ?, ?)",
+      [order.id, order.customer_id, order.created_at, order.deliver_on],
+    ],
     ...items.map((item) => [
       "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)",
       [order.id, item.product_id, item.quantity, item.price],

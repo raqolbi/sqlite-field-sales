@@ -57,3 +57,5 @@ UPDATE products SET version = 0 WHERE version = 0;
 
 CREATE INDEX IF NOT EXISTS customers_version ON customers (version);
 CREATE INDEX IF NOT EXISTS products_version ON products (version);
+
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS deliver_on date;
