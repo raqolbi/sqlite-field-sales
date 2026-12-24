@@ -10,6 +10,7 @@ The code behind the series *SQLite from Scratch* on [raqolbi.my.id](https://raqo
 | `sql/seed.sql` | made-up customers, products, visits and orders to practise with | 2 |
 | `sql/many.sql` | 200,000 customers and a million visits, to see what is slow | 11 |
 | `scripts/backup.sh` | a backup of a database in use, checked before it counts | 12 |
+| `app/` | the app, in the browser: Svelte, SQLite in a worker, and it opens without a signal | 13 |
 
 Each part of the series that changes a file has a tag, `part-NN`.
 

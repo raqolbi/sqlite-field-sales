@@ -10,6 +10,7 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 | `sql/seed.sql` | pelanggan, produk, kunjungan, dan pesanan karangan untuk latihan | 2 |
 | `sql/many.sql` | 200.000 pelanggan dan sejuta kunjungan, untuk melihat apa yang lambat | 11 |
 | `scripts/backup.sh` | backup dari database yang sedang dipakai, diperiksa sebelum dianggap jadi | 12 |
+| `app/` | aplikasinya, di browser: Svelte, SQLite di worker, dan terbuka tanpa sinyal | 13 |
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 
