@@ -1,10 +1,18 @@
-import { Capacitor } from "@capacitor/core";
 import { mount } from "svelte";
 import "./app.css";
-import App from "./App.svelte";
+import { platform } from "./lib/db.js";
+
+const target = document.getElementById("app");
 
 // Keeps the app on the device, for the browser. On Android it is there already,
 // and this would go on showing the old version after an update.
-if (import.meta.env.PROD && !Capacitor.isNativePlatform()) navigator.serviceWorker.register("/sw.js");
+if (import.meta.env.PROD && platform === "browser") navigator.serviceWorker.register("/sw.js");
 
-export default mount(App, { target: document.getElementById("app") });
+if (location.search === "?check") {
+  const { selfcheck } = await import("./lib/selfcheck.js");
+  const list = target.appendChild(document.createElement("pre"));
+  list.textContent = (await selfcheck()).join("\n");
+} else {
+  const { default: App } = await import("./App.svelte");
+  mount(App, { target });
+}

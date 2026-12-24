@@ -1,26 +1,19 @@
 import sqlite3InitModule from "@sqlite.org/sqlite-wasm";
-import schema from "./schema.sql?raw";
-import sample from "./sample.sql?raw";
 
 let db;
 
 async function open() {
   const sqlite3 = await sqlite3InitModule();
-  // Throws when the browser cannot keep files. That is what we want: see db.js.
+  // Throws when the browser cannot keep files, and then the app does not start.
   const pool = await sqlite3.installOpfsSAHPoolVfs({ name: "sales" });
   db = new pool.OpfsSAHPoolDb("/sales.db");
   db.exec("PRAGMA foreign_keys = ON");
-  db.exec(schema);
-  db.exec(sample);
 }
 
-// All steps in one transaction. The result has the rows of each step.
-function run(steps) {
+function transaction(work) {
   db.exec("BEGIN IMMEDIATE");
   try {
-    const results = steps.map(([sql, values = []]) =>
-      db.exec({ sql, bind: values.length ? values : undefined, rowMode: "object", returnValue: "resultRows" }),
-    );
+    const results = work();
     db.exec("COMMIT");
     return results;
   } catch (error) {
@@ -28,6 +21,9 @@ function run(steps) {
     throw error;
   }
 }
+
+const step = ([sql, values = []]) =>
+  db.exec({ sql, bind: values.length ? values : undefined, rowMode: "object", returnValue: "resultRows" });
 
 // Only one tab at a time can have the file open. The lock is free again when that tab closes.
 navigator.locks.request("sales.db", { ifAvailable: true }, (lock) => {
@@ -43,9 +39,9 @@ navigator.locks.request("sales.db", async () => {
   return new Promise(() => {});
 });
 
-onmessage = ({ data: { number, steps } }) => {
+onmessage = ({ data: { number, steps, sql } }) => {
   try {
-    postMessage({ number, results: run(steps) });
+    postMessage({ number, results: transaction(() => (steps ? steps.map(step) : void db.exec(sql))) });
   } catch (error) {
     postMessage({ number, error: String(error) });
   }

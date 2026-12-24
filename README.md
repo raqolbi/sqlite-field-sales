@@ -12,6 +12,8 @@ The code behind the series *SQLite from Scratch* on [raqolbi.my.id](https://raqo
 | `scripts/backup.sh` | a backup of a database in use, checked before it counts | 12 |
 | `app/` | the app, in the browser: Svelte, SQLite in a worker, and it opens without a signal | 13 |
 | `app/src/lib/engines/android.js` | SQLite of the phone itself, through Capacitor | 14 |
+| `app/src/lib/db.js` | one door for both engines | 15 |
+| `app/src/lib/selfcheck.js` | six questions for whichever SQLite is behind it (`?check`) | 15 |
 
 Each part of the series that changes a file has a tag, `part-NN`.
 

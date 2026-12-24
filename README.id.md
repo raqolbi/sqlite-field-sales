@@ -12,6 +12,8 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 | `scripts/backup.sh` | backup dari database yang sedang dipakai, diperiksa sebelum dianggap jadi | 12 |
 | `app/` | aplikasinya, di browser: Svelte, SQLite di worker, dan terbuka tanpa sinyal | 13 |
 | `app/src/lib/engines/android.js` | SQLite di HP itu sendiri, lewat Capacitor | 14 |
+| `app/src/lib/db.js` | satu pintu untuk kedua mesin | 15 |
+| `app/src/lib/selfcheck.js` | enam pertanyaan untuk SQLite mana pun di belakangnya (`?check`) | 15 |
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 

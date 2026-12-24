@@ -1,32 +1,41 @@
-// The rest of the app only knows this file. SQLite itself runs in a worker.
-const worker = new Worker(new URL("./sqlite-worker.js", import.meta.url), { type: "module" });
-const waiting = new Map();
-let last = 0;
+// One door to the database. The app does not know which SQLite is behind it.
+import { Capacitor } from "@capacitor/core";
+import { prepare } from "./prepare.js";
 
-// Asks the browser not to clean up our file when the disk gets full. It may say no.
-navigator.storage.persist();
+export const platform = Capacitor.isNativePlatform() ? "android" : "browser";
 
-// Calls you with "open", "elsewhere" (another tab has the file) or "failed".
-export function onState(listener) {
-  worker.addEventListener("message", ({ data }) => {
-    if (data.state) listener(data.state, data.message);
-  });
+const listeners = [];
+let state = ["opening"];
+
+function setState(...now) {
+  state = now;
+  for (const listener of listeners) listener(...state);
 }
 
-worker.addEventListener("message", ({ data }) => {
-  const answer = waiting.get(data.number);
-  if (!answer) return;
-  waiting.delete(data.number);
-  if (data.error) answer.reject(new Error(data.error));
-  else answer.resolve(data.results);
-});
+// Calls you with "opening", "elsewhere" (another tab has the file), "open" or "failed".
+export function onState(listener) {
+  listeners.push(listener);
+  listener(...state);
+}
+
+async function open() {
+  const engine = await (platform === "android" ? import("./engines/android.js") : import("./engines/browser.js"));
+  const db = await engine.open(setState);
+  await prepare(db);
+  return db;
+}
+
+const opened = open();
+opened.then(
+  () => setState("open"),
+  (error) => setState("failed", String(error)),
+);
 
 // run([[sql, values], ...]) does all steps in one transaction, or none.
-export function run(steps) {
-  return new Promise((resolve, reject) => {
-    waiting.set(++last, { resolve, reject });
-    worker.postMessage({ number: last, steps });
-  });
+// The result has the rows of each step.
+export async function run(steps) {
+  const db = await opened;
+  return db.run(steps);
 }
 
 // One question, one list of rows.
