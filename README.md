@@ -14,6 +14,7 @@ The code behind the series *SQLite from Scratch* on [raqolbi.my.id](https://raqo
 | `app/src/lib/engines/android.js` | SQLite of the phone itself, through Capacitor | 14 |
 | `app/src/lib/db.js` | one door for both engines | 15 |
 | `app/src/lib/selfcheck.js` | six questions for whichever SQLite is behind it (`?check`) | 15 |
+| `app/src/lib/orders.js` | an order, its lines and the message to the office in one transaction | 16 |
 
 Each part of the series that changes a file has a tag, `part-NN`.
 

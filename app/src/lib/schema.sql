@@ -21,3 +21,26 @@ CREATE TABLE IF NOT EXISTS visits (
 ) STRICT;
 
 CREATE INDEX IF NOT EXISTS visits_customer ON visits (customer_id, visited_on);
+
+-- The id is made on the phone, so that two phones never choose the same one.
+CREATE TABLE IF NOT EXISTS orders (
+  id          TEXT PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers (id),
+  created_at  TEXT NOT NULL
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS order_items (
+  order_id   TEXT NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+  product_id INTEGER NOT NULL REFERENCES products (id),
+  quantity   INTEGER NOT NULL CHECK (quantity > 0),
+  price      INTEGER NOT NULL CHECK (price >= 0),
+  PRIMARY KEY (order_id, product_id)
+) STRICT;
+
+-- What still has to go to the office, in the order in which it was made.
+CREATE TABLE IF NOT EXISTS outbox (
+  number   INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id TEXT NOT NULL UNIQUE REFERENCES orders (id),
+  body     TEXT NOT NULL CHECK (json_valid(body)),
+  refused  TEXT
+) STRICT;

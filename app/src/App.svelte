@@ -1,13 +1,16 @@
 <script>
+  import Customer from "./Customer.svelte";
   import { onState } from "./lib/db.js";
-  import { customers, saveVisit } from "./lib/visits.js";
+  import { recentOrders, waitingCount } from "./lib/orders.js";
+  import { customers } from "./lib/visits.js";
 
   let state = $state("opening");
   let problem = $state("");
   let list = $state([]);
+  let orders = $state([]);
+  let waiting = $state(0);
   let search = $state("");
   let chosen = $state(null);
-  let note = $state("");
 
   onState((now, message) => {
     state = now;
@@ -16,26 +19,30 @@
   });
 
   async function refresh() {
-    list = await customers(search);
+    [list, orders, waiting] = await Promise.all([customers(search), recentOrders(), waitingCount()]);
   }
 
-  async function save(event) {
-    event.preventDefault();
-    await saveVisit(chosen.id, note);
-    note = "";
+  async function saved() {
     chosen = null;
     await refresh();
   }
+
+  const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
 </script>
 
-<h1>Field sales</h1>
+<header>
+  <h1>Field sales</h1>
+  {#if waiting > 0}<strong class="waiting">{waiting} waiting</strong>{/if}
+</header>
 
 {#if state === "opening"}
   <p>One moment...</p>
 {:else if state === "elsewhere"}
   <p class="warning">The app is open in another tab. Close that one, and this one goes on by itself.</p>
 {:else if state === "failed"}
-  <p class="warning">This browser cannot keep your work, so the app does not start. ({problem})</p>
+  <p class="warning">This device cannot keep your work, so the app does not start. ({problem})</p>
+{:else if chosen}
+  <Customer customer={chosen} {saved} back={() => (chosen = null)} />
 {:else}
   <input type="search" placeholder="Search a customer" bind:value={search} oninput={refresh} />
   <ul>
@@ -48,11 +55,15 @@
       </li>
     {/each}
   </ul>
-  {#if chosen}
-    <form onsubmit={save}>
-      <h2>Visit to {chosen.name}</h2>
-      <textarea bind:value={note} placeholder="What did they say?"></textarea>
-      <button>Save the visit</button>
-    </form>
+  {#if orders.length}
+    <h2>Orders</h2>
+    <ul class="orders">
+      {#each orders as order (order.id)}
+        <li>
+          {order.customer}, {rupiah.format(order.total)}
+          <small class={order.state}>{order.state}{order.refused ? `: ${order.refused}` : ""}</small>
+        </li>
+      {/each}
+    </ul>
   {/if}
 {/if}

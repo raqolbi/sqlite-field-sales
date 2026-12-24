@@ -14,6 +14,7 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 | `app/src/lib/engines/android.js` | SQLite di HP itu sendiri, lewat Capacitor | 14 |
 | `app/src/lib/db.js` | satu pintu untuk kedua mesin | 15 |
 | `app/src/lib/selfcheck.js` | enam pertanyaan untuk SQLite mana pun di belakangnya (`?check`) | 15 |
+| `app/src/lib/orders.js` | pesanan, isinya, dan pesan ke kantor dalam satu transaksi | 16 |
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 

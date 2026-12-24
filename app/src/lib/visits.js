@@ -11,7 +11,10 @@ export function customers(search = "") {
   );
 }
 
-export function saveVisit(customerId, note) {
+// One step for run(), so that it can also go in the transaction of an order.
+export function visitStep(customerId, note) {
   const today = new Date().toLocaleDateString("sv"); // Swedish writes a date as 2026-12-24
-  return run([["INSERT INTO visits (customer_id, visited_on, note) VALUES (?, ?, ?)", [customerId, today, note || null]]]);
+  return ["INSERT INTO visits (customer_id, visited_on, note) VALUES (?, ?, ?)", [customerId, today, note || null]];
 }
+
+export const saveVisit = (customerId, note) => run([visitStep(customerId, note)]);

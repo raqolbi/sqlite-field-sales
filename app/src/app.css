@@ -13,3 +13,11 @@ form > button { background: #7a4a21; color: #fff; border: 0; border-radius: 6px;
 small { display: block; color: #6b5b4d; }
 .warning { background: #fdeccd; padding: 0.8rem; border-radius: 6px; }
 pre { white-space: pre-wrap; }
+header { display: flex; justify-content: space-between; align-items: center; }
+label { display: grid; grid-template-columns: 1fr 5rem; align-items: center; gap: 0.7rem; }
+form > button.quiet { background: none; color: inherit; border: 1px solid #a08c7a; }
+.orders li { border-bottom: 1px solid #e4dbd2; padding: 0.6rem 0.2rem; }
+.waiting { background: #fdeccd; border-radius: 99px; padding: 0.2rem 0.8rem; }
+small.waiting { background: none; padding: 0; color: #8a5a00; }
+small.refused { color: #a3160c; }
+small.sent { color: #2c6e2f; }
