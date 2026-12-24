@@ -1,7 +1,7 @@
 import { query, run } from "./db.js";
 import { visitStep } from "./visits.js";
 
-export const products = () => query("SELECT id, name, price FROM products ORDER BY name COLLATE NOCASE");
+export const products = () => query("SELECT id, name, price FROM products WHERE closed_on IS NULL ORDER BY name COLLATE NOCASE");
 
 // items: [{ product_id, quantity, price }]
 // The order, the message to the office and the visit are saved together, or not at all.

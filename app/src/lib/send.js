@@ -1,7 +1,8 @@
 // Brings the outbox to the office, one order at a time and in the right order.
+// After that it gets what changed over there.
 import { query, run } from "./db.js";
-
-const server = import.meta.env.VITE_SERVER ?? "http://localhost:8080";
+import { fetchChanges } from "./fetch.js";
+import { server } from "./server.js";
 
 let busy = false;
 let wait = 0; // seconds until the next attempt
@@ -25,7 +26,7 @@ async function sendOne({ order_id, body }) {
   }
 }
 
-export async function sendAll() {
+export async function sync() {
   if (busy) return;
   busy = true;
   clearTimeout(timer);
@@ -34,22 +35,24 @@ export async function sendAll() {
       const [next] = await query("SELECT order_id, body FROM outbox WHERE refused IS NULL ORDER BY number LIMIT 1");
       if (!next) break;
       await sendOne(next);
-      wait = 0;
       changed();
     }
+    if (await fetchChanges()) changed();
+    wait = 0;
+    timer = setTimeout(sync, 5 * 60 * 1000);
   } catch {
     // No signal, or no answer. The order is still in the outbox, so nothing is lost.
     wait = Math.min(wait * 2 || 2, 300);
-    timer = setTimeout(sendAll, wait * 1000);
+    timer = setTimeout(sync, wait * 1000);
   } finally {
     busy = false;
   }
 }
 
-// Call this once. After that it sends by itself, as soon as there is something and there is a signal.
-export function startSending(onChange) {
+// Call this once. After that it goes by itself, as soon as there is a signal.
+export function startSync(onChange) {
   changed = onChange;
-  addEventListener("online", sendAll);
-  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && sendAll());
-  sendAll();
+  addEventListener("online", sync);
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && sync());
+  sync();
 }

@@ -44,3 +44,8 @@ CREATE TABLE IF NOT EXISTS outbox (
   body     TEXT NOT NULL CHECK (json_valid(body)),
   refused  TEXT
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS settings (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) STRICT;

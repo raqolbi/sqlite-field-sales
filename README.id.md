@@ -17,6 +17,7 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 | `app/src/lib/orders.js` | pesanan, isinya, dan pesan ke kantor dalam satu transaksi | 16 |
 | `app/src/lib/send.js` | membawa antreannya ke kantor | 17 |
 | `server/` | kantornya: Go dan PostgreSQL, tidak pernah menyimpan pesanan dua kali | 17 |
+| `app/src/lib/fetch.js` | mengambil yang diubah kantor sejak terakhir kali | 18 |
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 

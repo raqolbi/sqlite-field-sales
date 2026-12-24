@@ -65,6 +65,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /orders", s.receiveOrder)
+	mux.HandleFunc("GET /changes", s.sendChanges)
 
 	addr := env("ADDR", "localhost:8080")
 	log.Println("listening on", addr)
@@ -122,6 +123,20 @@ func (s *server) receiveOrder(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// The salesman made this agreement with the list that he had. The order stays as it is,
+// and somebody in the office gets to see that something does not fit.
+const lookAt = `
+UPDATE orders AS o SET review = r.why
+FROM (
+  SELECT i.order_id, string_agg(
+    CASE WHEN p.closed_on IS NOT NULL THEN p.name || ' is no longer sold'
+         ELSE p.name || ' costs ' || p.price || ' now, agreed: ' || i.price END, '; ' ORDER BY p.id) AS why
+  FROM order_items AS i JOIN products AS p ON p.id = i.product_id
+  WHERE p.closed_on IS NOT NULL OR p.price <> i.price
+  GROUP BY i.order_id
+) AS r
+WHERE r.order_id = o.id AND o.id = $1`
+
 func (s *server) save(ctx context.Context, o order) (isNew bool, err error) {
 	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		tag, err := tx.Exec(ctx,
@@ -138,7 +153,8 @@ func (s *server) save(ctx context.Context, o order) (isNew bool, err error) {
 				return err
 			}
 		}
-		return nil
+		_, err = tx.Exec(ctx, lookAt, o.ID)
+		return err
 	})
 	return isNew, err
 }

@@ -2,7 +2,7 @@
   import Customer from "./Customer.svelte";
   import { onState } from "./lib/db.js";
   import { recentOrders, waitingCount } from "./lib/orders.js";
-  import { sendAll, startSending } from "./lib/send.js";
+  import { startSync, sync } from "./lib/send.js";
   import { customers } from "./lib/visits.js";
 
   let state = $state("opening");
@@ -16,7 +16,7 @@
   onState((now, message) => {
     state = now;
     problem = message ?? "";
-    if (now === "open") refresh().then(() => startSending(refresh));
+    if (now === "open") refresh().then(() => startSync(refresh));
   });
 
   async function refresh() {
@@ -26,7 +26,7 @@
   async function saved() {
     chosen = null;
     await refresh();
-    sendAll();
+    sync();
   }
 
   const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
@@ -47,6 +47,7 @@
   <Customer customer={chosen} {saved} back={() => (chosen = null)} />
 {:else}
   <input type="search" placeholder="Search a customer" bind:value={search} oninput={refresh} />
+  {#if !list.length && !search}<p>There is nothing here yet. The first time, the app needs a signal.</p>{/if}
   <ul>
     {#each list as customer (customer.id)}
       <li>
