@@ -2,9 +2,14 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id/notes/): aplikasi kecil untuk tim sales yang tetap jalan tanpa sinyal, di Android dan di browser, lalu mengirim pesanannya belakangan tanpa ada yang hilang atau ganda.
+Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id/notes/sqlite-from-scratch/): aplikasi kecil untuk tim sales yang tetap jalan tanpa sinyal, di Android dan di browser, lalu mengirim pesanannya belakangan tanpa ada yang hilang atau ganda.
 
-Kodenya menyusul bagian demi bagian. Setiap bagian yang mengubah berkas mendapat tag, `part-NN`.
+| Berkas | Gunanya | Mulai bagian |
+| --- | --- | --- |
+| `sql/schema.sql` | kelima tabel milik tim sales | 2 |
+| `sql/seed.sql` | pelanggan, produk, kunjungan, dan pesanan karangan untuk latihan | 2 |
+
+Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 
 ## Lisensi
 
