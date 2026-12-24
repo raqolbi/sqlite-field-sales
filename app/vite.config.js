@@ -8,6 +8,7 @@ export default defineConfig({
     // Keeps the app itself on the device, so that it also starts without a signal.
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: false, // main.js does that, and not on Android
       workbox: { globPatterns: ["**/*.{js,css,html,svg,wasm}"] },
       manifest: {
         name: "Field sales",
