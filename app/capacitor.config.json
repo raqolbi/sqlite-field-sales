@@ -1,5 +1,9 @@
 {
   "appId": "id.my.raqolbi.fieldsales",
   "appName": "Field sales",
-  "webDir": "dist"
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
 }

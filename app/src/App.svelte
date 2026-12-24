@@ -2,6 +2,7 @@
   import Customer from "./Customer.svelte";
   import { onState } from "./lib/db.js";
   import { recentOrders, waitingCount } from "./lib/orders.js";
+  import { sendAll, startSending } from "./lib/send.js";
   import { customers } from "./lib/visits.js";
 
   let state = $state("opening");
@@ -15,7 +16,7 @@
   onState((now, message) => {
     state = now;
     problem = message ?? "";
-    if (now === "open") refresh();
+    if (now === "open") refresh().then(() => startSending(refresh));
   });
 
   async function refresh() {
@@ -25,6 +26,7 @@
   async function saved() {
     chosen = null;
     await refresh();
+    sendAll();
   }
 
   const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });

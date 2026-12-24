@@ -15,6 +15,8 @@ The code behind the series *SQLite from Scratch* on [raqolbi.my.id](https://raqo
 | `app/src/lib/db.js` | one door for both engines | 15 |
 | `app/src/lib/selfcheck.js` | six questions for whichever SQLite is behind it (`?check`) | 15 |
 | `app/src/lib/orders.js` | an order, its lines and the message to the office in one transaction | 16 |
+| `app/src/lib/send.js` | brings the queue to the office | 17 |
+| `server/` | the office: Go and PostgreSQL, never saves an order twice | 17 |
 
 Each part of the series that changes a file has a tag, `part-NN`.
 

@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: sales
+      POSTGRES_PASSWORD: only-for-practice
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [data:/var/lib/postgresql]
+
+volumes:
+  data:
