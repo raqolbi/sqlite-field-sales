@@ -8,6 +8,7 @@ Kode di balik seri *SQLite dari Nol* di [raqolbi.my.id](https://raqolbi.my.id/id
 | --- | --- | --- |
 | `sql/schema.sql` | kelima tabel milik tim sales | 2 |
 | `sql/seed.sql` | pelanggan, produk, kunjungan, dan pesanan karangan untuk latihan | 2 |
+| `sql/many.sql` | 200.000 pelanggan dan sejuta kunjungan, untuk melihat apa yang lambat | 11 |
 
 Setiap bagian seri yang mengubah berkas punya tag, `part-NN`.
 

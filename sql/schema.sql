@@ -32,3 +32,6 @@ CREATE TABLE order_items (
   price      INTEGER NOT NULL CHECK (price >= 0),
   PRIMARY KEY (order_id, product_id)
 ) STRICT;
+
+CREATE INDEX visits_customer ON visits (customer_id, visited_on);
+CREATE INDEX orders_customer ON orders (customer_id, ordered_on);
